@@ -3,7 +3,8 @@
 // The landing pages' frame: the head, the nav (Overview · Features · Docs) and the theme toggle.
 // The docs pages are Starlight's own frame (astro.config.js); the theme choice is shared with them.
 import "../styles/global.css";
-import mark from "../assets/mark.svg";
+import mark from "../assets/mark.png";
+import FamilyHeader from "../components/FamilyHeader.astro";
 
 const {
   title = "Just AI i18n & DocGen — translate your app's i18n files, verified",
@@ -27,7 +28,7 @@ const onFeatures = path === `${base}/features`;
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:image" content={`${Astro.site}${base.slice(1)}/splash-plate.jpg`} />
-    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
     <script is:inline>
       // before the first paint: the saved choice, else the system's
       (function () {
@@ -40,23 +41,18 @@ const onFeatures = path === `${base}/features`;
     </script>
   </head>
   <body>
-    <header class="site-head">
-      <a class="brand" href={home} aria-label="Just AI i18n & DocGen home">
-        <img src={mark.src} alt="" width="26" height="26" />
-        <span>Just AI i18n &amp; DocGen</span>
-      </a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href={home} class:list={{ active: onOverview }}>Overview</a>
-        <a href={`${base}/features/`} class:list={{ active: onFeatures }}>Features</a>
-        <a href={`${base}/docs/`}>Docs</a>
-        <a href="https://github.com/delebash/just_ai_i18n_docgen">GitHub</a>
-      </nav>
+    <FamilyHeader name="Just AI i18n & DocGen" home={home} mark={mark.src} links={[
+      { href: home, label: "Overview", current: onOverview },
+      { href: `${base}/features/`, label: "Features", current: onFeatures },
+      { href: `${base}/docs/`, label: "Docs" },
+    ]}>
+      <a class="header-link" href="https://github.com/delebash/just-ai-i18n-docgen">GitHub</a>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light or dark" title="Toggle light or dark">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" />
         </svg>
       </button>
-    </header>
+    </FamilyHeader>
 
     <main>
       <slot />
@@ -67,8 +63,8 @@ const onFeatures = path === `${base}/features`;
         <span>Just AI i18n &amp; DocGen — MIT licensed. A family app beside <a href="https://delebash.github.io/justwrite-website/">JustWrite</a>.</span>
         <span>
           <a href={`${base}/docs/`}>User guide</a> ·
-          <a href="https://github.com/delebash/just_ai_i18n_docgen">Source</a> ·
-          <a href="https://github.com/delebash/just_ai_i18n_docgen/releases">Releases</a>
+          <a href="https://github.com/delebash/just-ai-i18n-docgen">Source</a> ·
+          <a href="https://github.com/delebash/just-ai-i18n-docgen/releases">Releases</a>
         </span>
       </div>
     </footer>

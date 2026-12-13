@@ -12,7 +12,7 @@ npm run dev          # http://localhost:4321/just-ai-i18n-docgen-website/
 ```
 
 `predev` copies the user docs from the app checked out beside this repo
-(`../just_ai_i18n_docgen/docs/*.md` and `docs/toc.json`) into `src/content/docs/docs/` — gitignored.
+(`../just-ai-i18n-docgen/docs/*.md` and `docs/toc.json`) into `src/content/docs/docs/` — gitignored.
 
 ## Build
 
@@ -21,7 +21,7 @@ npm run build        # the docs of the app's LATEST RELEASE (docs.tar.gz), then 
 npm run build:local  # the docs of the app checked out beside this repo, then dist/
 ```
 
-`prebuild` fetches `docs.tar.gz` from the latest release of `delebash/just_ai_i18n_docgen` (the
+`prebuild` fetches `docs.tar.gz` from the latest release of `delebash/just-ai-i18n-docgen` (the
 app's release workflow attaches it). Until the app's first release it takes the docs on the app's
 `main` branch instead (`docs/*.md` and `docs/toc.json`, what a release packs — `justSite.untilFirstRelease`).
 `npm run sync-docs:release -- --tag v0.2.0` pins a release.
